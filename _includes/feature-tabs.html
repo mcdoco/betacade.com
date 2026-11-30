@@ -27,11 +27,14 @@ with their headings and the tab row stays hidden. #players, #social, #events, #s
           <ul>
             <li><b>Saves that follow you.</b> Sign in with email or Discord to pick up on any device, switch saves, or go back to an earlier one.</li>
             <li><b>Anonymous to studios.</b> Studios see a made-up name like Amber Fox, never your name or email. You choose whether a game sends anything.</li>
-            <li><b>Your name, if you want it.</b> Turn on "Show my name on the leaderboard" in the pause menu.</li>
+            <li><b>Your name, if you want it.</b> From the pause menu, show the developer your name, or turn on "Show my name on the leaderboard" once you have a score.</li>
           </ul>
           <p class="ft-more">Send feedback and get replies. See what a studio sees about you, and delete your play data for any game. <a href="/privacy.html">Privacy policy</a></p>
         </div>
-        <div class="ft-pic">{% include mock-devices.html %}</div>
+        <figure class="ft-pic ft-duo ft-players">
+          <picture class="ft-a"><img src="/assets/img/features/saves.webp" width="600" height="585" loading="lazy" alt="The Saves dialog on a phone: the Main save, saved 5 minutes ago on build 1, with Continue, Rewind, Rename and Delete."></picture>
+          <picture class="ft-b"><img src="/assets/img/features/pause.webp" width="600" height="625" loading="lazy" alt="A game's pause menu on a phone, signed in: Resume, Feedback, New game, the Help the developer switch, You're Crisp Dune, and a Show the developer my name link."></picture>
+        </figure>
       </div>
 
       <div class="ft-panel" id="social">
@@ -43,9 +46,9 @@ with their headings and the tab row stays hidden. #players, #social, #events, #s
             <li><b>Remix on GitHub.</b> Link your public repo and allow remixes, and the play page offers Remix on GitHub.</li>
           </ul>
         </div>
-        <figure class="ft-pic ft-shot">
-          <img src="/assets/img/remix-welcome.webp" width="600" height="1361" loading="lazy" alt="The welcome card on The Last Leaf's play page, on a phone: the cover, a short description, a Remix on GitHub link, and the choice to play and help the developer or play without sending data.">
-          <figcaption>The Last Leaf's play page, on a phone.</figcaption>
+        <figure class="ft-pic ft-duo ft-social">
+          <picture class="ft-a"><img src="/assets/img/features/remix.webp" width="600" height="640" loading="lazy" alt="The top of The Last Leaf's play page on a phone: the cover, a short description and a Remix on GitHub link."></picture>
+          <picture class="ft-b"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/features/lb-dark.webp"><img src="/assets/img/features/lb.webp" width="708" height="214" loading="lazy" alt="A game's leaderboard in the studio: rank, score, the tester's made-up name and build, for the top three."></picture>
         </figure>
       </div>
 
@@ -59,7 +62,10 @@ with their headings and the tab row stays hidden. #players, #social, #events, #s
           </ul>
           <p class="ft-more"><a href="{{ site.discord_url }}" rel="noopener">Join the Betacade Discord</a></p>
         </div>
-        <div class="ft-pic">{% include mock-inbox.html %}</div>
+        <figure class="ft-pic ft-duo ft-events">
+          <picture class="ft-a"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/features/jam-dark.webp"><img src="/assets/img/features/jam.webp" width="600" height="855" loading="lazy" alt="A jam page after voting closed, on a phone: a QR code to open the page, the Playing, Voting and Results steps, and a podium of the top three games by points."></picture>
+          <picture class="ft-b"><img src="/assets/img/features/discord.webp" width="600" height="469" loading="lazy" alt="A game's pause menu on a phone offering to join the studio's Discord server, with Join on Discord and Not now."></picture>
+        </figure>
       </div>
 
       <div class="ft-panel" id="share">
@@ -72,7 +78,10 @@ with their headings and the tab row stays hidden. #players, #social, #events, #s
             <li><b>itch.io and your own site.</b> Ship betacade.js with the build and the copy on itch.io sends play time, errors and the saves you name to the same game here. Players there see a small note and can say no.</li>
           </ul>
         </div>
-        <div class="ft-pic">{% include mock-browser.html url="play.betacade.com/g/moon-toads" inner="mock-gamepage-body.html" label="An example game's About page: its cover, name, studio, a Play in your browser button and how to play" %}</div>
+        <figure class="ft-pic ft-duo ft-share">
+          <picture class="ft-a"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/features/about-dark.webp"><img src="/assets/img/features/about.webp" width="960" height="470" loading="lazy" alt="A game's About page: its cover, name, a Play in your browser button, and the description."></picture>
+          <picture class="ft-b"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/features/link-dark.webp"><img src="/assets/img/features/link.webp" width="478" height="282" loading="lazy" alt="The Copy link menu: the play link, a tracked link named discord, and a box to name a new tracked link."></picture>
+        </figure>
       </div>
 
       <div class="ft-panel" id="teams">
@@ -85,7 +94,10 @@ with their headings and the tab row stays hidden. #players, #social, #events, #s
             <li><b>Private builds.</b> On Pro, give a build to one group while everyone else plays the public one.</li>
           </ul>
         </div>
-        <div class="ft-pic">{% include mock-board.html %}</div>
+        <figure class="ft-pic ft-duo ft-teams">
+          <picture class="ft-a"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/features/people-dark.webp"><img src="/assets/img/features/people.webp" width="600" height="910" loading="lazy" alt="The People page on a phone: a viewer invited by email, a developer who joined, an expired invite with Resend, and a box to invite by email as a viewer or developer."></picture>
+          <picture class="ft-b"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/features/access-dark.webp"><img src="/assets/img/features/access.webp" width="600" height="784" loading="lazy" alt="Who can play build 3, on a phone: Everyone, or only the studio and chosen groups, with the Onboarding group ticked."></picture>
+        </figure>
       </div>
 
       <div class="ft-panel" id="playtests">
@@ -97,7 +109,10 @@ with their headings and the tab row stays hidden. #players, #social, #events, #s
             <li><b>Every session.</b> Live players, progress from saves, errors with what led up to them, and a replay you can scrub through.</li>
           </ul>
         </div>
-        <div class="ft-pic">{% include mock-replay.html %}</div>
+        <figure class="ft-pic ft-duo ft-playtests">
+          <picture class="ft-a"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/features/board-dark.webp"><img src="/assets/img/features/board.webp" width="600" height="819" loading="lazy" alt="The Issues board on a phone: tabs for Feedback, Issues, In progress and Ready to test, and a player's note with New issue and Won't fix."></picture>
+          <picture class="ft-b"><source media="(prefers-color-scheme: dark)" srcset="/assets/img/features/msgs-dark.webp"><img src="/assets/img/features/msgs.webp" width="600" height="626" loading="lazy" alt="Messages with a tester called Pip from Discord: their note, the issue it was filed as, and the studio's reply."></picture>
+        </figure>
       </div>
 
     </div>
@@ -122,14 +137,11 @@ with their headings and the tab row stays hidden. #players, #social, #events, #s
         var t = tabs[i];
         if (t.offsetLeft < row.scrollLeft || t.offsetLeft + t.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollLeft = t.offsetLeft - 8;
       }
-      function pick(i, focus) {
-        select(i, focus);
-        try { history.replaceState(null, "", "#" + panels[i].id); } catch (e) {}
-      }
-      function fromHash() {
+      // Choosing a tab never touches the URL, so a reload never lands on a hash and jumps.
+      function fromHash(scroll) {
         var h = location.hash.slice(1);
         h = alias[h] || h;
-        for (var i = 0; i < panels.length; i++) if (panels[i].id === h) { select(i); box.scrollIntoView(); return true; }
+        for (var i = 0; i < panels.length; i++) if (panels[i].id === h) { select(i); if (scroll) box.scrollIntoView(); return true; }
         return false;
       }
 
@@ -138,21 +150,26 @@ with their headings and the tab row stays hidden. #players, #social, #events, #s
         p.setAttribute("aria-labelledby", tabs[j].id);
         p.tabIndex = 0;
       });
-      tabs.forEach(function (t, j) { t.addEventListener("click", function () { pick(j); }); });
+      tabs.forEach(function (t, j) { t.addEventListener("click", function () { select(j); }); });
       row.addEventListener("keydown", function (e) {
         var i = tabs.indexOf(document.activeElement), n = tabs.length, k = e.key;
         if (i < 0) return;
         var j = k === "ArrowRight" ? (i + 1) % n : k === "ArrowLeft" ? (i + n - 1) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
         if (j < 0) return;
         e.preventDefault();
-        pick(j, true);
+        select(j, true);
       });
-      window.addEventListener("hashchange", fromHash);
+      window.addEventListener("hashchange", function () { fromHash(true); });
 
       row.hidden = false;
       box.classList.add("ft-on");
-      // The browser scrolls to the panel itself once the page loads; the block's top is the better place.
-      if (fromHash()) window.addEventListener("load", function () { box.scrollIntoView(); });
+      // A deep link moves the page to the block's top, not to the panel where the browser's own jump
+      // puts it, once the document is parsed (not on "load", when the visitor may be watching the
+      // video), and only if the page is still where that jump left it.
+      if (fromHash()) document.addEventListener("DOMContentLoaded", function () {
+        var p = panels[tabs.indexOf(row.querySelector("[aria-selected=true]"))];
+        if (window.scrollY === 0 || Math.abs(p.getBoundingClientRect().top) < 2) box.scrollIntoView();
+      });
       else select(0);
     } catch (e) {}
   })();

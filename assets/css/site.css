@@ -542,7 +542,8 @@ th { background: var(--soft); font-weight: 600; }
 .ft-panel + .ft-panel { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--line); }
 .ft-on .ft-panel + .ft-panel { margin-top: 0; padding-top: 0; border-top: 0; }
 .ft-panel[hidden] { display: none; }
-/* Desktop: the panels share one cell, so the tallest sets the height and switching never shifts the page. */
+/* Desktop: the panels share one cell, so the tallest sets the height and switching never shifts the page.
+   The pictures below are sized to within a few px of each other, so that height leaves no big gap. */
 @media (min-width: 761px) {
   .ft-on .ft-panels { display: grid; }
   .ft-on .ft-panel { grid-area: 1 / 1; }
@@ -561,6 +562,20 @@ th { background: var(--soft); font-weight: 600; }
 .ft-shot { max-width: 190px; justify-self: center; }
 .ft-shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
 .ft-shot figcaption { color: var(--text2); font-size: 13px; margin-top: 8px; text-align: center; }
+/* Real screenshots, two per panel: the first sits left, the second lower right, overlapping
+   only where it hides nothing the copy talks about. */
+.ft-duo { display: grid; }
+.ft-duo picture { display: block; position: relative; grid-area: 1 / 1; align-self: start; }
+.ft-duo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line);
+              background: var(--card); box-shadow: 0 10px 30px rgba(17, 17, 19, .12); }
+.ft-a { width: var(--a); justify-self: start; }
+.ft-b { width: var(--b); justify-self: end; margin-top: var(--t); }
+.ft-players { --a: 56%; --b: 56%; --t: 33%; }
+.ft-social { --a: 54%; --b: 100%; --t: 60%; }
+.ft-events { --a: 56%; --b: 44%; --t: 20%; }
+.ft-share { --a: 100%; --b: 70%; --t: 43%; }
+.ft-teams { --a: 54%; --b: 46%; --t: 15%; }
+.ft-playtests { --a: 56%; --b: 44%; --t: 20%; }
 @media (max-width: 760px) {
   .ft-tabs { gap: 14px; }
   .ft-panel { grid-template-columns: 1fr; gap: 24px; }
