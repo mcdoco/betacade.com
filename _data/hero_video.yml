@@ -1,7 +1,7 @@
 # The hero video's steps (_includes/hero-video.html). start is in seconds into assets/video/hero.mp4;
 # each step runs to the next one's start, the last to the video's end (total, until the video says).
 # Retime here when the recording changes; the markup and script read it from here.
-total: 37
+total: 38.6
 steps:
   - key: link
     label: Link
@@ -15,16 +15,16 @@ steps:
     line: "Every session is recorded: inputs, errors and saves."
   - key: feedback
     label: Feedback
-    start: 13.75
+    start: 15.35
     headline: They tell you, in the moment.
     line: Feedback lands with the exact moment attached.
   - key: replay
     label: Replay
-    start: 17.6
+    start: 19.25
     headline: Every session, replayed.
     line: Scrub to the moment it broke, with the save point on the timeline.
   - key: fix
     label: Fix
-    start: 26.9
+    start: 28.5
     headline: Your agent fixes it.
     line: Claude Code pulls the session evidence and the save, reproduces it and ships the fix.
