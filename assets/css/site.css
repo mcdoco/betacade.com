@@ -159,7 +159,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .hv-ui { padding: 14px 16px 16px; }
 .hv-ui[hidden] { display: none; }
 .hv-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
-.hv-steps li { flex-basis: 0; min-width: 0; }
+.hv-steps li { flex-basis: 0; min-width: max-content; }
 .hv-step { display: grid; gap: 7px; width: 100%; padding: 6px 0 2px; border: 0; background: none; cursor: pointer;
            font: inherit; color: var(--text2); text-align: left; border-radius: 4px; }
 .hv-track { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
