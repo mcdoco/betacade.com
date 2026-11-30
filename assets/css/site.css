@@ -127,7 +127,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 @media (max-width: 440px) { .nav-ctas .btn.ghost { display: none; } }
 .nav-cta { margin-left: auto; height: 34px; padding: 0 .9rem; font-size: 14px; }
 
-/* ── Hero: the pitch beside the dashboard ── */
+/* ── Hero: the pitch beside the product video ── */
 .hero { padding: 72px 0 56px; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
 .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.4rem); font-weight: 700; letter-spacing: -.035em; margin-bottom: 18px; }
@@ -137,6 +137,48 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 @media (max-width: 860px) {
   .hero { padding: 48px 0 40px; }
   .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* ── Hero video: one looping MP4, its steps as a clickable playhead, a caption per step
+   (_includes/hero-video.html, _data/hero_video.yml) ── */
+.hv-screen { position: relative; aspect-ratio: 16 / 10; background: var(--soft); border-bottom: 1px solid var(--line); }
+.hv-video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hv-screen button { position: absolute; display: inline-flex; align-items: center; justify-content: center;
+                    border: 0; padding: 0; border-radius: 999px; cursor: pointer;
+                    background: rgba(17, 17, 19, .62); color: #fff; }
+.hv-screen button svg { fill: currentColor; }
+.hv-screen button[hidden] { display: none; }
+.hv-screen button:hover { background: rgba(17, 17, 19, .8); }
+.hv-toggle { right: 10px; bottom: 10px; width: 32px; height: 32px; }
+.hv-toggle svg { width: 16px; height: 16px; }
+.hv-toggle .i-play, .hv.paused .hv-toggle .i-pause { display: none; }
+.hv.paused .hv-toggle .i-play { display: block; }
+.hv-big { left: 50%; top: 50%; width: 64px; height: 64px; transform: translate(-50%, -50%); }
+.hv-big svg { width: 30px; height: 30px; margin-left: 3px; }
+
+.hv-ui { padding: 14px 16px 16px; }
+.hv-ui[hidden] { display: none; }
+.hv-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.hv-steps li { flex-basis: 0; min-width: 0; }
+.hv-step { display: grid; gap: 7px; width: 100%; padding: 6px 0 2px; border: 0; background: none; cursor: pointer;
+           font: inherit; color: var(--text2); text-align: left; border-radius: 4px; }
+.hv-track { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.hv-fill { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.hv-label { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.hv-step:hover, .hv-step[aria-current] { color: var(--text); }
+.hv-step:hover .hv-track { background: var(--border); }
+
+/* The captions share one cell, so the tallest sets the height and switching steps never shifts the page. */
+.hv-caps { display: grid; margin-top: 10px; }
+.hv-cap { grid-area: 1 / 1; font-size: 14px; color: var(--text2); line-height: 1.45;
+          opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+.hv-cap.on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+.hv-cap b { display: block; color: var(--text); font-size: 16px; letter-spacing: -.01em; margin-bottom: 2px; }
+@media (prefers-reduced-motion: reduce) { .hv-cap, .hv-cap.on { transition: none; } }
+@media (max-width: 520px) {
+  .hv-ui { padding: 12px 12px 14px; }
+  .hv-steps { gap: 3px; }
+  .hv-label { font-size: 11px; }
 }
 
 /* ── Mocks: the product drawn in HTML with an example game (no real data, no images) ── */
