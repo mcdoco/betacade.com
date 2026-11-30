@@ -383,12 +383,6 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 section { padding: 64px 0; }
 section + section { border-top: 1px solid var(--line); }
 section[id] { scroll-margin-top: 72px; }
-.step-list { max-width: 58rem; width: 100%; margin: 12px auto 0; }
-.step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
-.step + .step { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--line); }
-.step-text h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
-.step-text p { color: var(--text2); font-size: 15px; }
-.step .mock { max-width: 460px; justify-self: end; width: 100%; }
 /* The words to give an agent, quoted: a prompt, not a command to run. */
 .prompt { position: relative; margin: 0; background: var(--soft); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
           padding: 16px 18px 16px 46px; font-size: 13.5px; line-height: 1.6; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -399,11 +393,6 @@ section[id] { scroll-margin-top: 72px; }
 .prompt code { background: none; padding: 0; color: inherit; font-size: inherit; }
 .agent-prompt { width: 100%; max-width: 40rem; margin: 0 auto; display: grid; gap: 12px; }
 .agent-prompt > p { color: var(--text2); font-size: 15px; text-align: center; }
-@media (max-width: 760px) {
-  .step { grid-template-columns: 1fr; gap: 20px; }
-  .step .mock { justify-self: stretch; max-width: none; }
-  .devices { justify-self: center; max-width: 420px; }
-}
 
 /* ── Players and the closing call ── */
 .players .wrap { display: grid; gap: 24px; }
@@ -416,17 +405,6 @@ section[id] { scroll-margin-top: 72px; }
 .facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; margin: 0 auto; }
 @media (max-width: 860px) { .facts, .facts.two { grid-template-columns: 1fr; } }
 
-/* ── The chooser: one card per thing Betacade does, each jumping to its section ── */
-.choices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.choices li { display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-.choices li.hi { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.choices h3 { font-size: 1.05rem; }
-.choices p { color: var(--text2); font-size: 15px; }
-.choices a { margin-top: auto; padding-top: 4px; font-size: 14px; font-weight: 600; text-decoration: none; }
-.choices a::after { content: " \2193"; }
-.choices a:hover { text-decoration: underline; }
-@media (max-width: 860px) { .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .choices { grid-template-columns: 1fr; } }
 .cta-row.center { justify-content: center; }
 .closing .wrap { text-align: center; display: grid; justify-items: center; gap: 20px; }
 .closing .quiet { color: var(--text2); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
@@ -519,11 +497,11 @@ th { background: var(--soft); font-weight: 600; }
 /* Phones: the pictures sit inset on a soft panel, narrower than the copy, so they read as
    illustrations, not as the real app. */
 @media (max-width: 760px) {
-  .hero-grid > .mock, .step > .mock, .step > .devices {
+  .hero-grid > .mock, .ft-pic:not(.ft-shot) {
     width: calc(100% - 28px); justify-self: center; max-width: 420px;
   }
-  .hero-grid > .mock, .step > .mock { box-shadow: 0 0 0 10px var(--soft), 0 12px 40px rgba(17, 17, 19, .08); margin: 10px 0; }
-  .step > .devices { background: var(--soft); border-radius: 6px; box-shadow: 0 0 0 10px var(--soft); margin: 10px 0; }
+  .hero-grid > .mock, .ft-pic > .mock { box-shadow: 0 0 0 10px var(--soft), 0 12px 40px rgba(17, 17, 19, .08); margin: 10px 0; }
+  .ft-pic > .devices { background: var(--soft); border-radius: 6px; box-shadow: 0 0 0 10px var(--soft); margin: 10px 0; }
 }
 
 /* ── FAQ ── */
@@ -544,19 +522,50 @@ th { background: var(--soft); font-weight: 600; }
 .engine-page li { margin-bottom: 6px; }
 .engine-page pre { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-size: 13px; }
 
-/* ── Home: a real screenshot beside a list of features ── */
-.players .lede.small { font-size: 15px; margin-top: 0; }
-.facts .badge { display: block; margin-bottom: 8px; }
-.feature { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 40px; align-items: start; max-width: 58rem; margin: 0 auto; }
-.feature figure { margin: 0; }
-.feature img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
-.feature figcaption { color: var(--text2); font-size: 13px; margin-top: 8px; text-align: center; }
-.feature-text { display: grid; gap: 22px; }
-.feature-text h3 { font-size: 1.05rem; margin-bottom: 6px; }
-.feature-text p { color: var(--text2); font-size: 15px; }
+/* ── Home: the feature tabs (_includes/feature-tabs.html). The tabs look like the hero video's
+   playhead, static. Without the script the tab row stays hidden and the panels stack. ── */
+.ft-tabs { position: relative; display: flex; gap: 4px; width: 100%; max-width: 58rem; margin: 0 auto;
+           padding: 2px 3px 4px; overflow-x: auto; scrollbar-width: none; }
+.ft-tabs::-webkit-scrollbar { display: none; }
+.ft-tabs[hidden] { display: none; }
+.ft-tab { flex: 1 1 0; min-width: max-content; display: grid; gap: 7px; padding: 6px 0 2px; border: 0; background: none;
+          cursor: pointer; font: inherit; color: var(--text2); text-align: left; border-radius: 4px; }
+.ft-track { display: block; height: 4px; border-radius: 2px; background: var(--line); }
+.ft-label { font-size: 13px; font-weight: 600; white-space: nowrap; }
+.ft-tab:hover { color: var(--text); }
+.ft-tab:hover .ft-track { background: var(--border); }
+.ft-tab[aria-selected="true"] { color: var(--text); }
+.ft-tab[aria-selected="true"] .ft-track { background: var(--accent); }
+
+.ft-panels { width: 100%; max-width: 58rem; margin: 0 auto; }
+.ft-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; border-radius: 6px; }
+.ft-panel + .ft-panel { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--line); }
+.ft-on .ft-panel + .ft-panel { margin-top: 0; padding-top: 0; border-top: 0; }
+.ft-panel[hidden] { display: none; }
+/* Desktop: the panels share one cell, so the tallest sets the height and switching never shifts the page. */
+@media (min-width: 761px) {
+  .ft-on .ft-panels { display: grid; }
+  .ft-on .ft-panel { grid-area: 1 / 1; }
+  .ft-on .ft-panel[hidden] { display: grid; visibility: hidden; }
+  .ft-on .ft-panel { align-items: start; }
+}
+.ft-copy h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 8px; }
+.ft-copy p { color: var(--text2); font-size: 15px; }
+.ft-copy ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; }
+.ft-copy li { color: var(--text2); font-size: 15px; padding-left: 14px; border-left: 2px solid var(--line); }
+.ft-copy li b { color: var(--text); }
+.ft-copy .badge { display: inline-block; vertical-align: -4px; margin: 0 2px; }
+.ft-copy .ft-more { margin-top: 16px; font-size: 14px; }
+.ft-pic { justify-self: end; width: 100%; max-width: 460px; margin: 0; min-width: 0; }
+.ft-pic > .devices { justify-self: auto; max-width: none; }
+.ft-shot { max-width: 190px; justify-self: center; }
+.ft-shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--line); }
+.ft-shot figcaption { color: var(--text2); font-size: 13px; margin-top: 8px; text-align: center; }
 @media (max-width: 760px) {
-  .feature { grid-template-columns: 1fr; gap: 28px; }
-  .feature figure { max-width: 260px; justify-self: center; }
+  .ft-tabs { gap: 14px; }
+  .ft-panel { grid-template-columns: 1fr; gap: 24px; }
+  .ft-pic { order: -1; }
+  .ft-shot { max-width: 170px; }
 }
 
 /* ── Jam welcome (jam/*.html): projector first, one screen at 1920x1080 ── */

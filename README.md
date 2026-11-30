@@ -6,8 +6,9 @@ legal pages (privacy, terms, data requests). A static
 `../tend2thrive.com`. The app itself lives in `../betacade`.
 
 The site's scripts are PostHog's storage-free visit and click counts
-(`_includes/analytics.html`), the copy buttons, and the hero video's step playhead
-(`_includes/hero-video.html`, which reads and stores nothing). No cookies and no other
+(`_includes/analytics.html`), the copy buttons, the hero video's step playhead
+(`_includes/hero-video.html`) and the home page's feature tabs (`_includes/feature-tabs.html`),
+both of which read and store nothing. No cookies and no other
 trackers; the privacy policy says so, so keep the two in step.
 
 ## Preview locally (Docker, no Ruby needed)

@@ -1,0 +1,160 @@
+{%- comment -%}
+The home page's feature tabs: a row of tabs styled like the hero video's playhead (static, no fill),
+and one panel per thing Betacade does. Every panel is in the HTML; without the script they stack
+with their headings and the tab row stays hidden. #players, #social, #events, #share, #teams and
+#playtests open a tab.
+{%- endcomment -%}
+<section class="players ft" id="more">
+  <div class="wrap">
+    <h2>More than analytics</h2>
+    <p class="lede">Yes, it's playtest analytics. It's also a bug board, something for your players, and a way to grow your game.</p>
+
+    <div class="ft-tabs" role="tablist" aria-label="What Betacade does" hidden>
+      <button type="button" class="ft-tab" role="tab" id="tab-players" aria-controls="players" aria-selected="true"><span class="ft-track"></span><span class="ft-label">For players</span></button>
+      <button type="button" class="ft-tab" role="tab" id="tab-social" aria-controls="social" aria-selected="false" tabindex="-1"><span class="ft-track"></span><span class="ft-label">Games are social</span></button>
+      <button type="button" class="ft-tab" role="tab" id="tab-events" aria-controls="events" aria-selected="false" tabindex="-1"><span class="ft-track"></span><span class="ft-label">Events and community</span></button>
+      <button type="button" class="ft-tab" role="tab" id="tab-share" aria-controls="share" aria-selected="false" tabindex="-1"><span class="ft-track"></span><span class="ft-label">Share and grow</span></button>
+      <button type="button" class="ft-tab" role="tab" id="tab-teams" aria-controls="teams" aria-selected="false" tabindex="-1"><span class="ft-track"></span><span class="ft-label">Teams</span></button>
+      <button type="button" class="ft-tab" role="tab" id="tab-playtests" aria-controls="playtests" aria-selected="false" tabindex="-1"><span class="ft-track"></span><span class="ft-label">Playtests in detail</span></button>
+    </div>
+
+    <div class="ft-panels">
+
+      <div class="ft-panel" id="players">
+        <div class="ft-copy">
+          <h3>Free for players</h3>
+          <p>Play in the browser on a phone or a laptop. No install, no account.</p>
+          <ul>
+            <li><b>Saves that follow you.</b> Sign in with email or Discord to pick up on any device, switch saves, or go back to an earlier one.</li>
+            <li><b>Anonymous to studios.</b> Studios see a made-up name like Amber Fox, never your name or email. You choose whether a game sends anything.</li>
+            <li><b>Your name, if you want it.</b> Turn on "Show my name on the leaderboard" in the pause menu.</li>
+          </ul>
+          <p class="ft-more">Send feedback and get replies. See what a studio sees about you, and delete your play data for any game. <a href="/privacy.html">Privacy policy</a></p>
+        </div>
+        <div class="ft-pic">{% include mock-devices.html %}</div>
+      </div>
+
+      <div class="ft-panel" id="social">
+        <div class="ft-copy">
+          <h3>Give players something to chase</h3>
+          <ul>
+            <li><b>Leaderboards.</b> Every game has a top-score board. Players show under a made-up name unless they choose their own.</li>
+            <li><b>Achievements.</b> Each one is a rule over the game's saves, and Betacade decides who earned it, so no one can award themselves one.</li>
+            <li><b>Remix on GitHub.</b> Link your public repo and allow remixes, and the play page offers Remix on GitHub.</li>
+          </ul>
+        </div>
+        <figure class="ft-pic ft-shot">
+          <img src="/assets/img/remix-welcome.webp" width="600" height="1361" loading="lazy" alt="The welcome card on The Last Leaf's play page, on a phone: the cover, a short description, a Remix on GitHub link, and the choice to play and help the developer or play without sending data.">
+          <figcaption>The Last Leaf's play page, on a phone.</figcaption>
+        </figure>
+      </div>
+
+      <div class="ft-panel" id="events">
+        <div class="ft-copy">
+          <h3>Events, without leaving Discord</h3>
+          <ul>
+            <li><b>Jams.</b> Make a jam page and share its code. Games join, players play and vote for their top 3, and results show when voting closes.</li>
+            <li><b>Live pages.</b> Put one on a big screen: a QR code to play, a running scoreboard, and replays of the best runs.</li>
+            <li><b>Your Discord.</b> Your server's invite shows on the welcome and in the pause menu. In the Betacade Discord, Send to Betacade puts a message in your game's inbox.</li>
+          </ul>
+          <p class="ft-more"><a href="{{ site.discord_url }}" rel="noopener">Join the Betacade Discord</a></p>
+        </div>
+        <div class="ft-pic">{% include mock-inbox.html %}</div>
+      </div>
+
+      <div class="ft-panel" id="share">
+        <div class="ft-copy">
+          <h3>Post it where your players are</h3>
+          <p>Make a tracked link for each place you post, and see which places bring players.</p>
+          <ul>
+            <li><b>A README badge.</b> <img class="badge" src="/assets/img/play-on-betacade.svg" width="137" height="20" alt="Play on Betacade"> Every game has one, and it opens the game.</li>
+            <li><b>An About page.</b> If you like, your game gets one that search engines can find.</li>
+            <li><b>itch.io and your own site.</b> Ship betacade.js with the build and the copy on itch.io sends play time, errors and the saves you name to the same game here. Players there see a small note and can say no.</li>
+          </ul>
+        </div>
+        <div class="ft-pic">{% include mock-browser.html url="play.betacade.com/g/moon-toads" inner="mock-gamepage-body.html" label="An example game's About page: its cover, name, studio, a Play in your browser button and how to play" %}</div>
+      </div>
+
+      <div class="ft-panel" id="teams">
+        <div class="ft-copy">
+          <h3>Work as a team</h3>
+          <p>Invite people by email. Viewers are free on any plan; developers need Pro.</p>
+          <ul>
+            <li><b>Viewers and developers.</b> Viewers see playtests, replays and feedback. Developers also deploy and reply. Up to 3 people on Free, 10 on Pro.</li>
+            <li><b>Who did what.</b> See who shipped each build and who wrote each reply. Players only see the studio's name.</li>
+            <li><b>Private builds.</b> On Pro, give a build to one group while everyone else plays the public one.</li>
+          </ul>
+        </div>
+        <div class="ft-pic">{% include mock-board.html %}</div>
+      </div>
+
+      <div class="ft-panel" id="playtests">
+        <div class="ft-copy">
+          <h3>Playtests, in detail</h3>
+          <ul>
+            <li><b>One board.</b> Feedback lands beside your issues with the moment it happened. Move each to In progress, Ready to test, then Fixed or Won't fix.</li>
+            <li><b>Replies to testers.</b> Reply by nickname and tell players which build fixed it. You never see their email; they never see yours.</li>
+            <li><b>Every session.</b> Live players, progress from saves, errors with what led up to them, and a replay you can scrub through.</li>
+          </ul>
+        </div>
+        <div class="ft-pic">{% include mock-replay.html %}</div>
+      </div>
+
+    </div>
+  </div>
+  <script>
+  // The feature tabs: no storage, nothing sent anywhere. Any failure leaves the panels stacked.
+  (function () {
+    try {
+      var box = document.currentScript.parentNode, row = box.querySelector(".ft-tabs");
+      var tabs = [].slice.call(row.querySelectorAll("[role=tab]"));
+      var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+      var alias = { "for-players": "players", community: "events" };
+
+      function select(i, focus) {
+        tabs.forEach(function (t, j) {
+          t.setAttribute("aria-selected", j === i ? "true" : "false");
+          t.tabIndex = j === i ? 0 : -1;
+          panels[j].hidden = j !== i;
+        });
+        if (focus) tabs[i].focus();
+        // A phone's tab row scrolls sideways: bring the chosen tab into it without moving the page.
+        var t = tabs[i];
+        if (t.offsetLeft < row.scrollLeft || t.offsetLeft + t.offsetWidth > row.scrollLeft + row.clientWidth) row.scrollLeft = t.offsetLeft - 8;
+      }
+      function pick(i, focus) {
+        select(i, focus);
+        try { history.replaceState(null, "", "#" + panels[i].id); } catch (e) {}
+      }
+      function fromHash() {
+        var h = location.hash.slice(1);
+        h = alias[h] || h;
+        for (var i = 0; i < panels.length; i++) if (panels[i].id === h) { select(i); box.scrollIntoView(); return true; }
+        return false;
+      }
+
+      panels.forEach(function (p, j) {
+        p.setAttribute("role", "tabpanel");
+        p.setAttribute("aria-labelledby", tabs[j].id);
+        p.tabIndex = 0;
+      });
+      tabs.forEach(function (t, j) { t.addEventListener("click", function () { pick(j); }); });
+      row.addEventListener("keydown", function (e) {
+        var i = tabs.indexOf(document.activeElement), n = tabs.length, k = e.key;
+        if (i < 0) return;
+        var j = k === "ArrowRight" ? (i + 1) % n : k === "ArrowLeft" ? (i + n - 1) % n : k === "Home" ? 0 : k === "End" ? n - 1 : -1;
+        if (j < 0) return;
+        e.preventDefault();
+        pick(j, true);
+      });
+      window.addEventListener("hashchange", fromHash);
+
+      row.hidden = false;
+      box.classList.add("ft-on");
+      // The browser scrolls to the panel itself once the page loads; the block's top is the better place.
+      if (fromHash()) window.addEventListener("load", function () { box.scrollIntoView(); });
+      else select(0);
+    } catch (e) {}
+  })();
+  </script>
+</section>
