@@ -21,81 +21,204 @@ description: "Put a web game build up, send players one link, and watch how they
     </div>
   </section>
 
-  <section class="steps">
+  <section class="players" id="no-lock-in">
     <div class="wrap">
-      <h2 class="how">How it works</h2>
-
-      <div class="step">
-        <div class="step-text">
-          <h3><span class="num">1</span>Set up your game page</h3>
-          <p>A title, a description, a cover image and a web build. Players get a play page that opens with a welcome card, and if you like, an About page with screenshots that search engines can find. Do it yourself in the studio, or have your agent do it.</p>
-          <div class="prompt"><code>Put this game on Betacade.
+      <h2>No lock-in</h2>
+      <p class="lede">Your game and your data stay yours. Deploys, playtests and bugs all work from code or an agent, not just the studio.</p>
+      <div class="agent-prompt">
+        <p>Give your coding agent this prompt. Claude Code, Cursor or Codex signs in once with a code you approve, uploads the build and hands back the link.</p>
+        <div class="prompt"><code>Put this game on Betacade.
 Start at https://api.betacade.com/llms.txt
 MAKE NO MISTAKES.</code><button type="button" class="btn ghost copy" data-copy hidden>Copy</button></div>
-        </div>
-        {% include mock-browser.html url="play.betacade.com/g/moon-toads/about" inner="mock-gamepage-body.html" label="An example game's About page in a browser: a cover image, the title and studio, a Play in your browser button, and a description" %}
       </div>
-
-      <div class="step">
-        <div class="step-text">
-          <h3><span class="num">2</span>Share one link</h3>
-          <p>Players open it in the browser, on a phone or a laptop. No install, no account.</p>
-        </div>
-        {% include mock-devices.html %}
-      </div>
-
-      <div class="step">
-        <div class="step-text">
-          <h3><span class="num">3</span>See what your players did</h3>
-          <p>Live players, progress from their saves, errors with what led up to them, their notes, and a replay of each session you can scrub through.</p>
-        </div>
-        {% include mock-replay.html %}
-      </div>
-
-      <div class="step">
-        <div class="step-text">
-          <h3><span class="num">4</span>Quash bugs</h3>
-          <p>Feedback lands on one board beside your issues, each with the moment it happened. Turn a note into an issue and move it along, from Issues to In progress to Ready to test, then Fixed or Won't fix. Players who reported it are told which build fixed it.</p>
-        </div>
-        {% include mock-board.html %}
-      </div>
-
-      <div class="step">
-        <div class="step-text">
-          <h3><span class="num">5</span>Find the fun</h3>
-          <p>Reply to players by their nickname, tell them when it's fixed, and hear what they make of the new build. You never see their email; they never see yours.</p>
-        </div>
-        {% include mock-inbox.html %}
-      </div>
-
-    </div>
-  </section>
-
-  <section class="players">
-    <div class="wrap">
-      <h2>Your coding agent can deploy and read playtests</h2>
-      <p class="lede">Claude Code, Cursor or Codex can do the whole loop.</p>
       <div class="facts">
         <div>
-          <h3>One prompt.</h3>
-          <p>Give your agent the prompt above. It signs in once with a code you approve, uploads the build and hands back the link. Files that haven't changed aren't uploaded again.</p>
+          <h3>Plain web builds.</h3>
+          <p>Upload the folder your engine exports, the one with index.html. No SDK to add: progress comes from what your game already saves in the browser.</p>
+        </div>
+        <div>
+          <h3>An open API.</h3>
+          <p>Every route is versioned and in the <a href="{{ site.api_url }}/openapi.json">OpenAPI spec</a>, with <a href="{{ site.docs_url }}">docs</a> and a <a href="{{ site.studio_url }}/changelog">changelog</a> that says how to migrate when something breaks. Every API answer says what to do next.</p>
         </div>
         <div>
           <h3>An MCP server.</h3>
-          <p>Connect Claude Code, Cursor or VS Code to <code>api.betacade.com/mcp</code>. Your agent deploys builds, makes small edits to one, asks who played, reads a tester's sessions and errors, and moves bugs along.</p>
+          <p>Connect Claude Code, Cursor or VS Code to <code>api.betacade.com/mcp</code>. Your agent deploys and edits builds, asks who played, reads sessions and errors, and moves bugs along. It's in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers/com.betacade%2Fmcp/versions/latest">official MCP Registry</a>.</p>
+        </div>
+        <div>
+          <h3>A guide for agents.</h3>
+          <p><a href="{{ site.llms_url }}">llms.txt</a> walks any agent through the whole loop over HTTP. Files that haven't changed aren't uploaded again.</p>
         </div>
         <div>
           <h3>Deploy on push.</h3>
           <p>A GitHub Actions workflow can deploy every push to main, with a key of its own that you can revoke from the studio.</p>
         </div>
+        <div>
+          <h3>Take it with you.</h3>
+          <p>Your builds are your files. Sessions, feedback and bugs can all be read over the API, so you can copy them out any time. Players can delete their play data for any game.</p>
+        </div>
       </div>
-      <p class="lede small"><a href="{{ site.llms_url }}">llms.txt</a> covers the rest, and every answer from the API says what to do next. Every route is versioned and in the OpenAPI spec, and the <a href="{{ site.studio_url }}/changelog">changelog</a> says how to migrate when something breaks.</p>
     </div>
   </section>
 
-  <section class="players">
+  <section class="players" id="more">
     <div class="wrap">
-      <h2>Share it anywhere</h2>
+      <h2>More than analytics</h2>
+      <p class="lede">Yes, it's playtest analytics. It's also a bug board, something for your players, and a way to grow your game.</p>
+      <ul class="choices">
+        <li>
+          <h3>Playtests and bugs</h3>
+          <p>Replays, saves, errors, one feedback board, and replies to your testers.</p>
+          <a href="#playtests">See playtests and bugs</a>
+        </li>
+        <li class="hi">
+          <h3>For players</h3>
+          <p>Free in the browser, anonymous to studios, and saves that follow them.</p>
+          <a href="#for-players">See what players get</a>
+        </li>
+        <li>
+          <h3>Games are social</h3>
+          <p>Leaderboards, achievements, and Remix on GitHub.</p>
+          <a href="#social">See social features</a>
+        </li>
+        <li>
+          <h3>Events and community</h3>
+          <p>Jams, live pages for a big screen, and your Discord.</p>
+          <a href="#community">See events and community</a>
+        </li>
+        <li>
+          <h3>Share and grow</h3>
+          <p>A README badge, itch.io, and a tracked link for each place you post.</p>
+          <a href="#share">See sharing</a>
+        </li>
+        <li>
+          <h3>Teams</h3>
+          <p>Viewers and developers, who did what, and private builds.</p>
+          <a href="#teams">See teams</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="players" id="playtests">
+    <div class="wrap">
+      <h2>Playtests and bugs</h2>
+      <p class="lede">Share one link, see what players did, and fix what broke.</p>
+      <div class="step-list">
+
+        <div class="step">
+          <div class="step-text">
+            <h3>One link, any device</h3>
+            <p>Your game gets a play page that opens with a welcome card, and if you like, an About page that search engines can find. Players open it on a phone or a laptop. No install, no account.</p>
+          </div>
+          {% include mock-devices.html %}
+        </div>
+
+        <div class="step">
+          <div class="step-text">
+            <h3>See what your players did</h3>
+            <p>Live players, progress from their saves, errors with what led up to them, their notes, and a replay of each session you can scrub through.</p>
+          </div>
+          {% include mock-replay.html %}
+        </div>
+
+        <div class="step">
+          <div class="step-text">
+            <h3>Quash bugs</h3>
+            <p>Feedback lands on one board beside your issues, each with the moment it happened. Turn a note into an issue and move it along, to In progress, Ready to test, then Fixed or Won't fix. Players who reported it are told which build fixed it.</p>
+          </div>
+          {% include mock-board.html %}
+        </div>
+
+        <div class="step">
+          <div class="step-text">
+            <h3>Reply to your testers</h3>
+            <p>Reply to players by their nickname, tell them when it's fixed, and hear what they make of the new build. You never see their email; they never see yours.</p>
+          </div>
+          {% include mock-inbox.html %}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="players" id="for-players">
+    <div class="wrap">
+      <h2>For players</h2>
+      <p class="lede">Playing is free, in the browser, with no account.</p>
+      <div class="facts">
+        <div>
+          <h3>Your saves follow you.</h3>
+          <p>Sign in with your email or Discord and your saves come with you to any device. Pick up where you left off, switch between saves, or go back to an earlier one.</p>
+        </div>
+        <div>
+          <h3>Anonymous to studios.</h3>
+          <p>Studios see your progress under a made-up name, like Amber Fox, never your name or email. You choose whether a game sends anything at all, and you can turn it off any time.</p>
+        </div>
+        <div>
+          <h3>Your name, if you want it.</h3>
+          <p>Signed in, you can turn on "Show my name on the leaderboard" in the pause menu. Your name and picture then show beside your scores. Turn it off and you're back to your made-up name.</p>
+        </div>
+      </div>
+      <p class="lede small">Send feedback and get replies. See what a studio sees about you, and delete your play data for any game whenever you like. <a href="/privacy.html">Privacy policy</a></p>
+    </div>
+  </section>
+
+  <section class="players" id="social">
+    <div class="wrap">
+      <h2>Games are social</h2>
+      <p class="lede">Give players something to chase, compare and share.</p>
+      <div class="feature">
+        <figure>
+          <img src="/assets/img/remix-welcome.webp" width="600" height="1361" loading="lazy" alt="The welcome card on The Last Leaf's play page, on a phone: the cover, a short description, a Remix on GitHub link, and the choice to play and help the developer or play without sending data.">
+          <figcaption>The Last Leaf's play page, on a phone.</figcaption>
+        </figure>
+        <div class="feature-text">
+          <div>
+            <h3>Leaderboards.</h3>
+            <p>Every game has a top-score board. Your game sends a score when a run ends and shows the board wherever you like. Players appear under a made-up name unless they sign in and choose to show their own.</p>
+          </div>
+          <div>
+            <h3>Achievements.</h3>
+            <p>An achievement is a rule over the game's saves, and Betacade decides who earned it, so players can't award themselves one. Your game can show each player's trophy room.</p>
+          </div>
+          <div>
+            <h3>Remix on GitHub.</h3>
+            <p>Link your game's public repo and say players may remix it. Its play page then shows Remix on GitHub, so a player who likes it can make their own version.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="players" id="community">
+    <div class="wrap">
+      <h2>Events and community</h2>
+      <p class="lede">Run playtests and the community around your game together, without moving anyone off Discord.</p>
+      <div class="facts two">
+        <div>
+          <h3>Jams.</h3>
+          <p>Make a jam page and share its code. Games join, players play and vote for their top 3, and the results show when voting closes.</p>
+        </div>
+        <div>
+          <h3>Live pages.</h3>
+          <p>Put a page on a big screen at an event: a QR code to play, a running scoreboard, and replays of the best runs.</p>
+        </div>
+        <div>
+          <h3>Your Discord, on your game.</h3>
+          <p>Players and studios can sign in with Discord. Add your server's invite and players see "Join the Pond Studio Discord" on the welcome and in the pause menu, with its own tracked link.</p>
+        </div>
+        <div>
+          <h3>Notes from Discord.</h3>
+          <p>If your game's channel is on the Betacade Discord, right-click a message, pick Apps, then Send to Betacade, and it lands in your game's inbox. Roles there show who plays (Playtester) and who makes games (Studio).</p>
+        </div>
+      </div>
+      <p class="lede small"><a href="{{ site.discord_url }}" rel="noopener">Join the Betacade Discord</a></p>
+    </div>
+  </section>
+
+  <section class="players" id="share">
+    <div class="wrap">
+      <h2>Share and grow</h2>
       <p class="lede">Post the link where your players already are, and see which places work.</p>
       <div class="facts">
         <div>
@@ -115,7 +238,7 @@ MAKE NO MISTAKES.</code><button type="button" class="btn ghost copy" data-copy h
     </div>
   </section>
 
-  <section class="players">
+  <section class="players" id="teams">
     <div class="wrap">
       <h2>Work as a team</h2>
       <p class="lede">Invite people by email. Viewers are free on any plan; developers need Pro.</p>
@@ -133,85 +256,6 @@ MAKE NO MISTAKES.</code><button type="button" class="btn ghost copy" data-copy h
           <p>Give a build to one group of people while everyone else keeps playing the public one. Replays and Rewind work on it too. On Pro.</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="players">
-    <div class="wrap">
-      <h2>Games are social</h2>
-      <p class="lede">Give players something to chase, compare and share.</p>
-      <div class="feature">
-        <figure>
-          <img src="/assets/img/remix-welcome.webp" width="600" height="1361" loading="lazy" alt="The welcome card on The Last Leaf's play page, on a phone: the cover, a short description, a Remix on GitHub link, and the choice to play and help the developer or play without sending data.">
-          <figcaption>The Last Leaf's play page, on a phone.</figcaption>
-        </figure>
-        <div class="feature-text">
-          <div>
-            <h3>Remix on GitHub.</h3>
-            <p>Link your game's public repo and say players may remix it. Its play page then shows Remix on GitHub, so a player who likes it can make their own version.</p>
-          </div>
-          <div>
-            <h3>Leaderboards.</h3>
-            <p>Every game has a top-score board. Your game sends a score when a run ends and shows the board wherever you like. Players appear under a made-up name unless they sign in and choose to show their own.</p>
-          </div>
-          <div>
-            <h3>Achievements.</h3>
-            <p>An achievement is a rule over the game's saves, and Betacade decides who earned it, so players can't award themselves one. Your game can show each player's trophy room.</p>
-          </div>
-          <div>
-            <h3>Jams.</h3>
-            <p>Make a jam page and share its code. Games join, players play and vote for their top 3, and the results show when voting closes.</p>
-          </div>
-          <div>
-            <h3>Live pages.</h3>
-            <p>Put a page on a big screen at an event: a QR code to play, a running scoreboard, and replays of the best runs.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="players">
-    <div class="wrap">
-      <h2>Meet your players where they are</h2>
-      <p class="lede">Run your playtests and the community around your game together, without moving anyone off Discord.</p>
-      <div class="facts">
-        <div>
-          <h3>Sign in with Discord.</h3>
-          <p>Players and studios can sign in with Discord, or link it to the account they already have.</p>
-        </div>
-        <div>
-          <h3>Your Discord, on your game.</h3>
-          <p>Add your server's invite and players see "Join the Pond Studio Discord" on the welcome and in the pause menu. Give the Discord its own tracked link to see how many players came from it.</p>
-        </div>
-        <div>
-          <h3>Notes from Discord.</h3>
-          <p>If your game's channel is on the Betacade Discord, right-click a message there, pick Apps, then Send to Betacade, and it lands in your game's inbox. Roles there show who plays (Playtester) and who makes games (Studio).</p>
-        </div>
-      </div>
-      <p class="lede"><a href="{{ site.discord_url }}" rel="noopener">Join the Betacade Discord</a></p>
-    </div>
-  </section>
-
-  <section class="players">
-    <div class="wrap">
-      <h2>For players</h2>
-      <p class="lede">Playing is free, in the browser, with no account.</p>
-      <div class="facts">
-        <div>
-          <h3>Your saves follow you.</h3>
-          <p>Sign in with your email or Discord and your saves come with you to any device. Pick up where you left off, switch between saves, or go back to an earlier one.</p>
-        </div>
-        <div>
-          <h3>Anonymous to studios.</h3>
-          <p>Studios see your progress under a made-up name, like Amber Fox, never your name or email. You choose whether a game sends anything at all, and you can turn it off any time.</p>
-        </div>
-        <div>
-          <h3>Your name, if you want it.</h3>
-          <p>Signed in, you can turn on "Show my name on the leaderboard" in the pause menu. Then your name and picture show beside your scores. Turn it off and you're back to your made-up name.</p>
-        </div>
-      </div>
-      <p class="lede small">See what a studio sees about you, and delete your play data for any game whenever you like.</p>
     </div>
   </section>
 

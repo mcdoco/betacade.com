@@ -379,17 +379,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 .d-fridge-screen { position: absolute; left: 22%; right: 12%; top: 12%; aspect-ratio: 3 / 4; border-radius: 3px; overflow: hidden;
                    border: 2px solid #0d0e11; background: #0d0e11; box-shadow: 0 0 0 1px #4a4d55; }
 
-/* ── How it works: a compact how-to, smaller than the hero ── */
+/* ── Sections; feature rows of text beside a mock ── */
 section { padding: 64px 0; }
 section + section { border-top: 1px solid var(--line); }
-.how { font-size: clamp(1.3rem, 3vw, 1.6rem); font-weight: 700; margin-bottom: 36px; }
-.steps .wrap { max-width: 58rem; }
+section[id] { scroll-margin-top: 72px; }
+.step-list { max-width: 58rem; width: 100%; margin: 12px auto 0; }
 .step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: center; }
 .step + .step { margin-top: 44px; padding-top: 44px; border-top: 1px solid var(--line); }
-.step-text h3 { display: flex; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
+.step-text h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; }
 .step-text p { color: var(--text2); font-size: 15px; }
-.num { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 50%;
-       background: var(--pbg); color: var(--pfg); font-size: 12.5px; font-weight: 700; }
 .step .mock { max-width: 460px; justify-self: end; width: 100%; }
 /* The words to give an agent, quoted: a prompt, not a command to run. */
 .prompt { position: relative; margin: 0; background: var(--soft); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
@@ -399,7 +397,8 @@ section + section { border-top: 1px solid var(--line); }
 .prompt { padding-right: 76px; }
 .prompt::before { content: "\201C"; position: absolute; left: 12px; top: 2px; font: 700 44px/1 Georgia, "Times New Roman", serif; color: var(--faint); }
 .prompt code { background: none; padding: 0; color: inherit; font-size: inherit; }
-.step-text .prompt { margin-top: 14px; }
+.agent-prompt { width: 100%; max-width: 40rem; margin: 0 auto; display: grid; gap: 12px; }
+.agent-prompt > p { color: var(--text2); font-size: 15px; text-align: center; }
 @media (max-width: 760px) {
   .step { grid-template-columns: 1fr; gap: 20px; }
   .step .mock { justify-self: stretch; max-width: none; }
@@ -414,7 +413,20 @@ section + section { border-top: 1px solid var(--line); }
 .facts > div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
 .facts h3 { font-size: 1.05rem; margin-bottom: 8px; }
 .facts p { color: var(--text2); font-size: 15px; }
-@media (max-width: 860px) { .facts { grid-template-columns: 1fr; } }
+.facts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 52rem; margin: 0 auto; }
+@media (max-width: 860px) { .facts, .facts.two { grid-template-columns: 1fr; } }
+
+/* ── The chooser: one card per thing Betacade does, each jumping to its section ── */
+.choices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.choices li { display: flex; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.choices li.hi { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.choices h3 { font-size: 1.05rem; }
+.choices p { color: var(--text2); font-size: 15px; }
+.choices a { margin-top: auto; padding-top: 4px; font-size: 14px; font-weight: 600; text-decoration: none; }
+.choices a::after { content: " \2193"; }
+.choices a:hover { text-decoration: underline; }
+@media (max-width: 860px) { .choices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .choices { grid-template-columns: 1fr; } }
 .cta-row.center { justify-content: center; }
 .closing .wrap { text-align: center; display: grid; justify-items: center; gap: 20px; }
 .closing .quiet { color: var(--text2); text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 3px; }
